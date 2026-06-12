@@ -1,0 +1,1097 @@
+/* App.css - Versão Completa com Melhorias para PDF e Responsividade */
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Open+Sans:wght@400;600&display=swap");
+
+/* Força a pré-visualização a ter largura fixa baseada em A4 */
+.cv-preview {
+  width: 794px;
+  max-width: 100%;
+  margin: 0 auto;
+  background: white;
+  box-sizing: border-box;
+  overflow-x: auto;
+}
+
+.form-container img {
+  display: block;
+  margin: 0 auto 20px auto;
+}
+
+/* Para telas menores que 850px, permite scroll horizontal */
+@media (max-width: 850px) {
+  .cv-preview {
+    width: 100%;
+    overflow-x: auto;
+  }
+  .preview-container {
+    overflow-x: auto;
+  }
+}
+
+/* Remove bullets problemáticos em todos os ambientes */
+.cv-section ul,
+.cv-section li {
+  list-style: none !important;
+  padding-left: 0 !important;
+}
+.cv-section li::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* Garante fontes seguras */
+.cv-preview,
+.cv-preview * {
+  font-family: 'Times New Roman', Times, serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+}
+
+body {
+  font-family: "Open Sans", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #f0f2f5;
+  padding: 20px;
+  color: #1a2639;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* Formulário e Preview */
+.form-container,
+.preview-container {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* Garante que a pré-visualização tenha scroll horizontal em telas pequenas */
+.preview-container {
+  overflow-x: auto;
+}
+
+.form-container h2,
+.preview-container h2 {
+  margin-bottom: 20px;
+  color: #0b2b40;
+  border-bottom: 3px solid #2a9d8f;
+  padding-bottom: 10px;
+  font-weight: 600;
+}
+
+.form-container section {
+  margin-bottom: 30px;
+  padding: 20px;
+  background: #f8fafc;
+  border-radius: 16px;
+  border-left: 4px solid #2a9d8f;
+}
+
+.form-container h3 {
+  margin-bottom: 15px;
+  color: #1e3d58;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.form-container label {
+  display: block;
+  margin: 12px 0 5px;
+  font-weight: 500;
+  color: #2c3e50;
+}
+
+.form-container input,
+.form-container textarea,
+.form-container select {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #d0d9e2;
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: all 0.2s;
+  background: white;
+}
+
+.form-container input:focus,
+.form-container textarea:focus {
+  border-color: #2a9d8f;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(42, 157, 143, 0.2);
+}
+
+.form-container button {
+  background: #2a9d8f;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 40px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin: 5px 5px 5px 0;
+  transition:
+    background 0.2s,
+    transform 0.1s;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  white-space: nowrap;
+}
+
+.form-container button:hover {
+  background: #21867a;
+  transform: translateY(-1px);
+}
+
+.form-container button[type="button"] {
+  background: #e0e7ef;
+  color: #1e3d58;
+}
+
+.form-container button[type="button"]:hover {
+  background: #cbd5e1;
+}
+
+.baixar {
+  background: linear-gradient(135deg, #0d47a1, #42a5f5);
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 40px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  align-self: flex-start;
+}
+.baixar:hover {
+  background: #21867a;
+}
+.baixar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.modelo {
+  font-weight: 500;
+  color: #1e3d58;
+  white-space: nowrap;
+}
+.language-selector select {
+  padding: 8px 16px;
+  border-radius: 40px;
+  border: 1px solid #d0d9e2;
+  background: white;
+  font-weight: 500;
+  font-family: poppins, sans-serif;
+}
+
+.template-selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: poppins, sans-serif;
+}
+
+/* Itens de lista flexíveis */
+.list-item,
+.educacao-item,
+.projeto-item,
+.cert-item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.list-item input,
+.educacao-item input,
+.projeto-item input,
+.cert-item input {
+  flex: 1 1 150px;
+  min-width: 120px;
+}
+
+.list-item button,
+.educacao-item button,
+.projeto-item button,
+.cert-item button {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+/* Habilidades - cabeçalho e linhas */
+.habilidades-header {
+  display: grid;
+  grid-template-columns: 2fr 2fr 1fr 40px;
+  gap: 8px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #1e3d58;
+}
+
+.habilidades-row {
+  display: grid;
+  grid-template-columns: 2fr 2fr 1fr 40px;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.habilidades-row input {
+  width: 100%;
+}
+
+/* Preview Controls */
+.preview-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  background: #f8fafc;
+  padding: 15px 20px;
+  border-radius: 50px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.language-selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.language-selector label {
+  font-weight: 500;
+  color: #1e3d58;
+  white-space: nowrap;
+}
+
+.language-selector select {
+  padding: 8px 16px;
+  border-radius: 40px;
+  border: 1px solid #d0d9e2;
+  background: white;
+  font-weight: 500;
+}
+
+.preview-container > button {
+  background: #2a9d8f;
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 40px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  align-self: flex-start;
+  white-space: nowrap;
+}
+
+.preview-container > button:hover {
+  background: #21867a;
+}
+
+/* Área de pré-visualização do CV */
+.cv-preview {
+  background: white;
+  padding: 35px;
+  font-family: "Inter", sans-serif;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  border-radius: 20px;
+  border: 1px solid #e9eef3;
+  overflow-x: auto;
+  min-width: 300px;
+}
+
+/* Cabeçalho do CV */
+.cv-header {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 3px solid #1e3d58;
+  padding-bottom: 25px;
+  margin-bottom: 25px;
+  background: linear-gradient(to right, #f9fbfd, white);
+  padding: 20px;
+  border-radius: 16px 16px 0 0;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.cv-nome-titulo h1 {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #0b2b40;
+  margin: 0;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+
+.cv-nome-titulo h2 {
+  font-size: 1.3rem;
+  color: #2a9d8f;
+  font-weight: 500;
+  margin: 8px 0 0;
+}
+
+.cv-contato {
+  justify-content: center;
+  text-align: right;
+  background: #eef4f9;
+  padding: 15px 20px;
+  border-radius: 16px;
+  min-width: 200px;
+}
+
+.cv-contato h3 {
+  font-size: 1rem;
+  margin-bottom: 10px;
+  color: #1e3d58;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.cv-contato p {
+  margin: 5px 0;
+  font-size: 0.95rem;
+  color: #2c3e50;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+/* Seções do CV */
+.cv-section {
+  margin-bottom: 30px;
+  padding: 0 5px;
+}
+
+.cv-section h3 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #0b2b40;
+  border-bottom: 2px solid #2a9d8f;
+  padding-bottom: 8px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.cv-section h4 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #1e3d58;
+  margin: 10px 0 5px;
+}
+
+.cv-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.cv-section li {
+  margin-bottom: 10px;
+  padding-left: 24px;
+  position: relative;
+  font-size: 1rem;
+  color: #2c3e50;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.cv-section li::before {
+  content: "▹";
+  position: absolute;
+  left: 0;
+  color: #2a9d8f;
+  font-weight: bold;
+}
+
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+}
+
+.skills-list li {
+  background: #eef4f9;
+  padding: 6px 16px;
+  border-radius: 40px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #1e3d58;
+  margin: 0;
+}
+
+.skills-list li::before {
+  display: none;
+}
+
+.cv-job p,
+.cv-project p {
+  margin: 8px 0;
+  line-height: 1.6;
+  color: #2c3e50;
+  word-break: break-word;
+}
+
+.cv-empresa {
+  font-weight: 500;
+  color: #2a9d8f;
+  margin-bottom: 10px !important;
+}
+
+.cv-educacao-item {
+  margin-bottom: 20px;
+  padding: 10px 15px;
+  background: #f8fafc;
+  border-radius: 12px;
+}
+
+.cv-educacao-item p {
+  margin: 4px 0;
+  font-size: 1rem;
+  word-break: break-word;
+}
+
+.cv-educacao-item p:first-child {
+  font-weight: 600;
+  color: #1e3d58;
+}
+
+/* Tabela responsiva */
+.cv-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.03);
+}
+
+.cv-tabela th,
+.cv-tabela td {
+  border: 1px solid #dde3e9;
+  padding: 12px 15px;
+  text-align: left;
+  word-break: break-word;
+}
+
+.cv-tabela th {
+  background: #1e3d58;
+  color: white;
+  font-weight: 600;
+}
+
+/* Scroll personalizado */
+.form-container::-webkit-scrollbar,
+.preview-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.form-container::-webkit-scrollbar-track,
+.preview-container::-webkit-scrollbar-track {
+  background: #eef2f6;
+  border-radius: 10px;
+}
+
+.form-container::-webkit-scrollbar-thumb,
+.preview-container::-webkit-scrollbar-thumb {
+  background: #2a9d8f;
+  border-radius: 10px;
+}
+
+/* Media Queries - Responsividade */
+@media (max-width: 1000px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+  .form-container,
+  .preview-container {
+    max-height: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .habilidades-header {
+    display: none;
+  }
+  .habilidades-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .habilidades-row button {
+    justify-self: start;
+    width: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+  .form-container,
+  .preview-container {
+    padding: 15px;
+  }
+  .form-container section {
+    padding: 15px;
+  }
+  .cv-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .cv-contato {
+    text-align: left;
+    width: 100%;
+  }
+  .preview-controls {
+    flex-direction: column;
+    align-items: stretch;
+    border-radius: 20px;
+  }
+  .language-selector {
+    justify-content: space-between;
+  }
+  .preview-container > button {
+    width: 100%;
+  }
+  .list-item input,
+  .educacao-item input,
+  .projeto-item input,
+  .cert-item input {
+    flex: 1 1 100%;
+  }
+  .list-item button,
+  .educacao-item button,
+  .projeto-item button,
+  .cert-item button {
+    width: 100%;
+    margin: 5px 0 0;
+  }
+  .habilidades-row button {
+    width: 100%;
+  }
+  /* Ajuste da tabela para não estourar */
+  .cv-tabela {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .cv-tabela th,
+  .cv-tabela td {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 500px) {
+  .cv-tabela {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .cv-tabela th,
+  .cv-tabela td {
+    white-space: normal;
+  }
+}
+
+/* Botões com ícones */
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.list-item button,
+.educacao-item button,
+.projeto-item button,
+.cert-item button,
+.habilidades-row button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e0e7ef;
+  color: #1e3d58;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.list-item button:hover,
+.educacao-item button:hover,
+.projeto-item button:hover,
+.cert-item button:hover,
+.habilidades-row button:hover {
+  background: #cbd5e1;
+  transform: scale(1.05);
+}
+
+@media (max-width: 600px) {
+  .list-item button,
+  .educacao-item button,
+  .projeto-item button,
+  .cert-item button,
+  .habilidades-row button {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* Layout principal */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 20px;
+  flex: 1;
+}
+
+.app-footer {
+  background: linear-gradient(135deg, #0d47a1, #42a5f5);
+  color: white;
+  text-align: center;
+  padding: 20px;
+  font-size: 0.95rem;
+  width: 100%;
+  font-family: poppins, sans-serif;
+  border-radius: 5px 5px 0 0;
+}
+
+.cor {
+  color: white;
+  text-decoration: none;
+  font-family: poppins, sans-serif;
+}
+
+.app-footer p {
+  margin: 8px 0;
+}
+
+.app-footer a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.app-footer a:hover {
+  color: #3bc0b0;
+  text-decoration: underline;
+}
+
+/* Barra de rolagem (WebKit) */
+::-webkit-scrollbar {
+  width: 12px;
+}
+::-webkit-scrollbar-track {
+  background: #0d47a1;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #0d47a1, #42a5f5);
+  border-radius: 999px;
+  border: 3px solid rgba(0, 0, 0, 0.1);
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: linear-gradient(135deg, #0d47a1, #42a5f5) #0d47a1;
+}
+
+.download-btn {
+  border: none;
+  color: #fff;
+  padding: 0.6rem 1.2rem;
+  border-radius: 0.4rem;
+  cursor: pointer;
+}
+
+@media (max-width: 1000px) {
+  .main-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .app-footer {
+    font-size: 0.85rem;
+    padding: 15px;
+  }
+}
+
+/* ===== AJUSTE NO LAYOUT DOS CONTROLES ===== */
+.preview-controls {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.template-selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ===== TEMPLATE CLASSIC (mantém o estilo original) ===== */
+.template-classic .cv-preview {
+  font-family: "Inter", sans-serif;
+  background: white;
+  border: 1px solid #e9eef3;
+}
+
+.template-classic .cv-header {
+  background: linear-gradient(to right, #f9fbfd, white);
+  border-bottom: 3px solid #1e3d58;
+}
+
+.template-classic .cv-section h3 {
+  border-bottom: 2px solid #2a9d8f;
+  text-transform: uppercase;
+}
+
+/* ===== TEMPLATE MODERN ===== */
+.template-modern .cv-preview {
+  font-family: "Poppins", sans-serif;
+  background: #f4f7fb;
+  border: none;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  border-radius: 20px;
+}
+
+.template-modern .cv-header {
+  background: #1e3d58;
+  color: white;
+  border-radius: 20px 20px 0 0;
+  padding: 30px;
+  margin-bottom: 30px;
+  border-bottom: none;
+}
+
+.template-modern .cv-nome-titulo h1 {
+  color: white;
+  font-size: 2.6rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.template-modern .cv-nome-titulo h2 {
+  color: #2a9d8f;
+  font-weight: 300;
+}
+
+.template-modern .cv-contato {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px);
+  color: white;
+  border-radius: 16px;
+}
+
+.template-modern .cv-contato h3 {
+  color: #2a9d8f;
+}
+
+.template-modern .cv-contato p {
+  color: #ecf0f1;
+}
+
+.template-modern .cv-section {
+  background: white;
+  margin: 20px;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.template-modern .cv-section h3 {
+  border-bottom: 2px solid #2a9d8f;
+  padding-bottom: 8px;
+  color: #1e3d58;
+  font-weight: 600;
+}
+
+.template-modern .cv-section li::before {
+  color: #2a9d8f;
+}
+
+.template-modern .skills-list li {
+  background: #e1f0ed;
+  color: #1e3d58;
+  border: 1px solid #2a9d8f;
+}
+
+.template-modern .cv-tabela th {
+  background: #1e3d58;
+}
+
+/* ===== TEMPLATE MINIMAL ===== */
+.template-minimal .cv-preview {
+  font-family: "Roboto", sans-serif;
+  background: white;
+  border: 1px solid #ddd;
+  box-shadow: none;
+  padding: 20px;
+}
+
+.template-minimal .cv-header {
+  border-bottom: 1px solid #333;
+  padding-bottom: 15px;
+  margin-bottom: 15px;
+  background: none;
+}
+
+.template-minimal .cv-nome-titulo h1 {
+  font-size: 2.2rem;
+  font-weight: 300;
+  color: #222;
+}
+
+.template-minimal .cv-nome-titulo h2 {
+  font-weight: 300;
+  color: #555;
+}
+
+.template-minimal .cv-contato {
+  background: none;
+  padding: 0;
+  text-align: right;
+}
+
+.template-minimal .cv-contato h3 {
+  display: none;
+}
+
+.template-minimal .cv-contato p {
+  color: #666;
+  margin: 2px 0;
+}
+
+.template-minimal .cv-section h3 {
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border-bottom: 1px solid #aaa;
+  padding-bottom: 5px;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.template-minimal .cv-section ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.template-minimal .cv-section li {
+  padding-left: 0;
+  margin-bottom: 5px;
+}
+
+.template-minimal .cv-section li::before {
+  display: none;
+}
+
+.template-minimal .skills-list li {
+  background: #f2f2f2;
+  border-radius: 4px;
+  padding: 4px 12px;
+  font-size: 0.85rem;
+}
+
+.template-minimal .cv-tabela {
+  border: 1px solid #ccc;
+}
+
+.template-minimal .cv-tabela th {
+  background: #f0f0f0;
+  color: #333;
+  font-weight: 500;
+}
+
+.template-minimal .cv-tabela td {
+  border: 1px solid #ddd;
+}
+
+/* ===== ESTILOS EXCLUSIVOS PARA PDF (A4, Times New Roman 12pt, espaçamento 1.5) ===== */
+.pdf-export {
+  width: 800px !important;
+  margin: 0 auto !important;
+  padding: 20px 30px !important;
+  background: white !important;
+  box-sizing: border-box !important;
+  font-family: 'Times New Roman', Times, serif !important;
+  font-size: 12pt !important;
+  line-height: 1.5 !important;
+  color: #000 !important;
+}
+
+.pdf-export .cv-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  border-bottom: 1px solid #000 !important;
+  padding-bottom: 10px !important;
+  margin-bottom: 14px !important;
+  flex-wrap: wrap !important;
+  gap: 15px !important;
+}
+
+.pdf-export .cv-nome-titulo h1 {
+  font-size: 18pt !important;
+  font-weight: 700 !important;
+  margin: 0 0 4px 0 !important;
+  color: #000 !important;
+}
+
+.pdf-export .cv-nome-titulo h2 {
+  font-size: 13pt !important;
+  font-weight: 500 !important;
+  margin: 0 !important;
+  color: #2a9d8f !important;
+}
+
+.pdf-export .cv-contato {
+  text-align: right !important;
+  background: none !important;
+  padding: 0 !important;
+}
+
+.pdf-export .cv-contato h3 {
+  font-size: 11pt !important;
+  font-weight: 600 !important;
+  margin: 0 0 4px 0 !important;
+  color: #000 !important;
+  text-transform: uppercase !important;
+}
+
+.pdf-export .cv-contato p {
+  font-size: 10pt !important;
+  margin: 2px 0 !important;
+  color: #000 !important;
+}
+
+.pdf-export .cv-section {
+  margin-bottom: 14px !important;
+}
+
+.pdf-export .cv-section h3 {
+  font-size: 13pt !important;
+  font-weight: 600 !important;
+  border-bottom: 1px solid #000 !important;
+  padding-bottom: 3px !important;
+  margin-bottom: 8px !important;
+  color: #000 !important;
+  text-transform: uppercase !important;
+}
+
+.pdf-export .cv-section h4 {
+  font-size: 11pt !important;
+  font-weight: 600 !important;
+  margin: 5px 0 2px !important;
+  color: #000 !important;
+}
+
+.pdf-export .cv-section p,
+.pdf-export .cv-section li {
+  font-size: 11pt !important;
+  line-height: 1.5 !important;
+  margin-bottom: 4px !important;
+}
+
+.pdf-export .skills-list {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  margin: 5px 0 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+
+.pdf-export .skills-list li {
+  background: #f0f0f0 !important;
+  padding: 2px 8px !important;
+  border-radius: 20px !important;
+  font-size: 10pt !important;
+  font-weight: normal !important;
+  margin: 0 !important;
+}
+
+.pdf-export .cv-educacao-item {
+  margin-bottom: 10px !important;
+  padding: 0 !important;
+  background: none !important;
+}
+
+.pdf-export .cv-educacao-item p {
+  margin: 2px 0 !important;
+}
+
+.pdf-export .cv-tabela {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  margin-top: 6px !important;
+}
+
+.pdf-export .cv-tabela th,
+.pdf-export .cv-tabela td {
+  border: 1px solid #ccc !important;
+  padding: 4px 6px !important;
+  font-size: 10pt !important;
+  text-align: left !important;
+}
+
+.pdf-export .cv-tabela th {
+  background: #f5f5f5 !important;
+  font-weight: 600 !important;
+  color: #000 !important;
+}
+
+.pdf-export .cv-section ul {
+  list-style: none !important;
+  padding-left: 0 !important;
+}
+
+.pdf-export .cv-section li {
+  padding-left: 0 !important;
+  position: relative !important;
+}
+
+.pdf-export .cv-section li::before {
+  content: "▹" !important;
+  position: absolute !important;
+  left: 0 !important;
+  color: #2a9d8f !important;
+}
